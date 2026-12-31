@@ -41,8 +41,8 @@ html.hdr-hidden .hdr{transform:none}
 #story .btn svg{width:calc(22*var(--u));height:calc(12*var(--u))}
 #story .btn--fill{background:var(--gold);color:#17130F}
 #story .btn--fill:hover{background:var(--gold-2)}
-#u1 .s1a{position:absolute;left:calc(50% - 646*var(--u));top:calc(50% - 187*var(--u));width:calc(560*var(--u))}
-#u1 .s1a .h{font-size:calc(52.5*var(--u));line-height:1.067;margin:calc(26*var(--u)) 0 0}
+#u1 .s1a{position:absolute;left:calc(50% - 646*var(--u));top:calc(50% - 187*var(--u));width:calc(500*var(--u))}
+#u1 .s1a .h{font-size:calc(48*var(--u));line-height:1.067;margin:calc(26*var(--u)) 0 0}
 #u1 .s1a .btn{margin-top:calc(22*var(--u))}
 #u1 .s1b{position:absolute;left:calc(50% + 268*var(--u));top:calc(50% - 150*var(--u));width:calc(380*var(--u))}
 #u1 .s1b .h{font-size:calc(52.5*var(--u));line-height:1.067;letter-spacing:.088em}
@@ -52,7 +52,7 @@ html.hdr-hidden .hdr{transform:none}
 #tabs{position:absolute;left:0;right:0;bottom:calc(4*var(--u));display:flex;justify-content:center;gap:calc(26*var(--u));pointer-events:auto}
 #tabs .tab{font-family:var(--sans);font-size:calc(12.5*var(--u));letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(244,236,224,.5);padding:calc(6*var(--u)) 0;transition:color .3s}
 #tabs .tab.on{color:var(--gold)}
-#dash{position:absolute;left:0;right:0;bottom:calc(30*var(--u));display:flex;justify-content:center;gap:calc(16*var(--u))}
+#dash{position:absolute;left:0;right:0;bottom:calc(44*var(--u));display:flex;justify-content:center;gap:calc(16*var(--u))}
 #dash span{width:calc(44*var(--u));height:2.5px;background:rgba(244,236,224,.85);transition:background .4s}
 #dash span.on{background:var(--gold)}
 #s2t{position:absolute;left:0;right:0;top:calc(50% - 347*var(--u));text-align:center}
@@ -99,6 +99,7 @@ html.hdr-hidden .hdr{transform:none}
   .tag{font-size:9.5px;gap:6px}
   .tag::after{height:12px}
 }
+
 </style>
 </head>
 <body>
@@ -187,7 +188,6 @@ html.hdr-hidden .hdr{transform:none}
     <div id="dash" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
   </div>
 </section>
-
 <section class="catx" id="catalogo">
     <div class="catx__head">
       <p class="eyebrow">Cardápio</p>
@@ -272,6 +272,7 @@ html.hdr-hidden .hdr{transform:none}
 
 <div class="toast" role="status" aria-live="polite"><span>✓</span> <span></span></div>
 
+
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="text/plain" id="wsrc">
 importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
@@ -318,8 +319,10 @@ self.onmessage = function(e){
     dec.flush().then(function(){ self.postMessage({key:key, done:true}); });
   }).catch(function(err){ self.postMessage({key:key, error:String(err)}); });
 };
+
 </script>
 <script>
+
 (function(){
 'use strict';
 var D = document, W = window;
@@ -668,6 +671,7 @@ setProd(0);
 W.addEventListener('resize', layout);
 requestAnimationFrame(loop);
 })();
+
 </script>
 <script src="app.js"></script>
 </body>
