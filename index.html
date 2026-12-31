@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEC BURGER · Hamburgueria artesanal em Parauapebas</title>
+<meta name="description" content="MEC BURGER: hambúrguer artesanal na brasa em Parauapebas. Combos, burgers de 90 g e 160 g, fritas, açaí e bebidas. Monte o pedido e feche no WhatsApp.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="MEC BURGER · Hamburgueria artesanal">
+<meta property="og:description" content="Hambúrguer artesanal na brasa em Parauapebas. Monte o pedido e feche no WhatsApp.">
+<meta property="og:image" content="img/big-mec.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.jpg">
+<link rel="apple-touch-icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="hdr">
+  <a class="hdr__logo" href="#inicio" aria-label="MEC BURGER, início"><img src="img/logo.jpg" alt="MEC BURGER" width="48" height="48"></a>
+
+  <nav class="hdr__nav glass" aria-label="Navegação principal">
+    <a class="hdr__link" href="#inicio" aria-current="page">Início</a>
+    <a class="hdr__link" href="#categorias">Categorias</a>
+    <a class="hdr__link" href="#catalogo">Cardápio</a>
+    <a class="hdr__link" href="#contato">Contato</a>
+  </nav>
+
+  <div class="hdr__actions">
+    <a class="icon-btn glass hdr__wa" href="https://wa.me/559481344055" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+    </a>
+    <button class="icon-btn glass" id="cartBtn" type="button" aria-label="Abrir carrinho">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="badge-count" hidden>0</span>
+    </button>
+    <button class="btn-glass glass hdr__menu" id="menuBtn" type="button">Menu</button>
+  </div>
+</header>
+
+<!-- ================= MENU OVERLAY ================= -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="container menu__inner">
+    <nav class="menu__list" aria-label="Menu">
+      <div class="menu__item"><a href="#inicio">Início <img src="img/big-mec.jpg" alt=""></a></div>
+      <div class="menu__item"><a href="#categorias">Categorias <img src="img/combo-kids.jpg" alt=""></a></div>
+      <div class="menu__item"><a href="#catalogo">Cardápio <img src="img/mec-brabo.jpg" alt=""></a></div>
+      <div class="menu__item"><a href="#como-pedir">Como pedir <img src="img/batata-g-cheddar.jpg" alt=""></a></div>
+      <div class="menu__item"><a href="#contato">Contato <img src="img/refri-2l.jpg" alt=""></a></div>
+    </nav>
+    <div class="menu__aside">
+      <p class="menu__slogan brand-word">Da garagem para o mundo.</p>
+      <p>Hambúrguer artesanal na brasa, pão brioche e entrega em Parauapebas. De terça a domingo, das 19h às 23h.</p>
+      <div class="menu__social">
+        <a class="icon-btn glass glass--dark" href="https://wa.me/559481344055" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+        </a>
+        <a class="icon-btn glass glass--dark" href="https://instagram.com/mecburgeroficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio" aria-label="Destaques">
+  <div class="hero__bg"></div>
+  <p class="hero__word brand-word" aria-hidden="true"><span>mec</span></p>
+
+  <div class="hero__grid">
+    <div class="hero__left">
+      <p class="hero__kicker">Hamburgueria artesanal <span>·</span> Parauapebas, PA</p>
+      <h1 class="hero__title">
+        <span class="hero__line">Big</span>
+        <span class="hero__line hero__line--2">Mec</span>
+      </h1>
+      <p class="hero__color"><i></i><span>Hambúrguer artesanal na brasa</span></p>
+      <div class="hero__follow">
+        <span class="btn-glass glass btn-glass--sm">Siga a MEC BURGER</span>
+        <a class="icon-btn glass icon-btn--sm" href="https://instagram.com/mecburgeroficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="icon-btn glass icon-btn--sm" href="https://wa.me/559481344055" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__stage">
+      <div class="hero__product">
+        <div class="hero__tilt">
+          <div class="hero__flip">
+            <span class="hero__plate"></span>
+            <img class="hero__img" src="img/big-mec.jpg" alt="Big Mec" width="1024" height="1024">
+            <span class="hero__floor"></span>
+          </div>
+        </div>
+        <span class="hero__orbit hero__orbit--1"><span class="hero__float"><img src="img/batata-g-cheddar.jpg" alt=""></span></span>
+        <span class="hero__orbit hero__orbit--2"><span class="hero__float"><img src="img/mec-brabo.jpg" alt=""></span></span>
+        <span class="hero__orbit hero__orbit--3"><span class="hero__float"><img src="img/refri-2l.jpg" alt=""></span></span>
+        <span class="hero__orbit hero__orbit--4"><span class="hero__float"><img src="img/acai-chocomix.jpg" alt=""></span></span>
+      </div>
+    </div>
+
+    <div class="hero__right">
+      <div class="hero__next glass">
+        <span class="hero__next-thumb"><img src="img/mec-brabo.jpg" alt=""></span>
+        <div class="hero__next-body">
+          <small>Próximo do cardápio</small>
+          <p>Mec Brabo<span>Carne 160 g</span></p>
+          <div class="hero__next-foot">
+            <span class="hero__progress"><span></span></span>
+            <div class="hero__arrows">
+              <button class="icon-btn icon-btn--sm hero__arrow" type="button" aria-label="Anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+              </button>
+              <button class="icon-btn icon-btn--sm hero__arrow hero__arrow--dark" type="button" aria-label="Próximo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero__desc">Duas carnes de 160 g, creme de cheddar, muçarela, bacon e cebola caramelizada no pão brioche. Feito na brasa, na hora.</p>
+      <span class="status-pill glass hero__status"><i></i>Ter a Dom · 19h às 23h</span>
+      <div class="hero__storage" role="radiogroup" aria-label="Tamanho">
+        <button type="button" role="radio" aria-checked="true" class="hero__gb">160g</button>
+      </div>
+    </div>
+
+    <div class="hero__buy">
+      <div class="hero__prices">
+        <strong>R$ 48,90</strong>
+      </div>
+      <div class="hero__ctas">
+        <button class="btn-cta" type="button">
+          Comprar agora
+          <span class="btn-cta__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+        <a class="icon-btn glass icon-btn--line hero__details" href="#catalogo" aria-label="Ver cardápio completo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+        <button class="icon-btn glass icon-btn--line hero__m-arrow" type="button" data-hero="prev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="icon-btn glass icon-btn--line hero__m-arrow" type="button" data-hero="next" aria-label="Próximo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="hero__dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div class="hero__strip glass">
+    <span>Carne na brasa</span>
+    <span>Pão brioche todo dia</span>
+    <span>Entrega 40–60 min</span>
+    <a href="#catalogo">Role para explorar
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ================= MARCA ================= -->
+<section class="brand" data-tone="dark" aria-label="Sobre a MEC BURGER">
+  <div class="container brand__inner">
+    <div class="brand__visual">
+      <div class="brand__sticky">
+        <span class="brand__glow"></span>
+        <span class="brand__ring brand__ring--1"></span>
+        <span class="brand__ring brand__ring--2"></span>
+        <span class="brand__ring brand__ring--3"></span>
+        <img class="brand__logo" src="img/logo.jpg" alt="">
+        <div class="brand__slot">
+          <img src="img/big-mec.jpg" alt="Big Mec no prato" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <div class="brand__copy">
+      <h2 class="h-section brand__title" data-reveal>Da garagem para o <em>mundo</em>, com hambúrguer na brasa.</h2>
+      <p class="lead brand__lead" data-reveal>A MEC BURGER nasceu na garagem e cresceu no fogo alto: hambúrguer artesanal na brasa, pão brioche, combos para dividir e entrega em Parauapebas. Você escolhe aqui e a gente cuida do resto.</p>
+
+      <div class="brand__deck">
+        <article class="pillar" data-reveal>
+          <span class="pillar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.2 3.2 4.2 4.6 4.2 8.2a4.2 4.2 0 0 1-8.4 0c0-1.6.6-2.7 1.2-3.7.5 1 1 1.5 1.6 1.6C10.2 7.2 11 5 12 3Z"/><path d="M12 21v-3"/></svg></span>
+          <div>
+            <h3>Carne na brasa</h3>
+            <p>Blend de 160 g selado na brasa, com cheddar derretido e bacon crocante.</p>
+          </div>
+          <span class="pillar__n">01</span>
+        </article>
+
+        <article class="pillar" data-reveal>
+          <span class="pillar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3Z"/><path d="M4 14h16"/></svg></span>
+          <div>
+            <h3>Pão brioche todo dia</h3>
+            <p>Macio por dentro, dourado por fora e firme para segurar o recheio.</p>
+          </div>
+          <span class="pillar__n">02</span>
+        </article>
+
+        <article class="pillar" data-reveal>
+          <span class="pillar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div>
+            <h3>Combos para dividir</h3>
+            <p>De 2 a 4 pessoas, com batata e refrigerante já inclusos no preço.</p>
+          </div>
+          <span class="pillar__n">03</span>
+        </article>
+
+        <article class="pillar" data-reveal>
+          <span class="pillar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span>
+          <div>
+            <h3>Entrega em Parauapebas</h3>
+            <p>Delivery em 40 a 60 minutos ou retirada no balcão, de terça a domingo das 19h às 23h.</p>
+          </div>
+          <span class="pillar__n">04</span>
+        </article>
+      </div>
+
+      <a class="btn-cta btn-cta--orange brand__cta" href="https://wa.me/559481344055" target="_blank" rel="noopener noreferrer" data-reveal>
+        Falar com a MEC BURGER
+        <span class="btn-cta__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATEGORIAS ================= -->
+<section class="cats" id="categorias" aria-label="Categorias">
+  <div class="container">
+    <div class="cats__head">
+      <h2 class="h-section" data-reveal>Escolha por <em>categoria</em></h2>
+      <p class="lead" data-reveal>Do combo ao açaí: tudo feito na hora, com entrega em Parauapebas. Toque numa categoria para ver os itens.</p>
+    </div>
+
+    <div class="cats__grid">
+      <a class="cat-tile cat-tile--burgers" href="#catalogo" data-cat="carne160" data-reveal>
+        <span class="cat-tile__spot"></span>
+        <div class="cat-tile__text">
+          <span class="cat-tile__count">12 burgers</span>
+          <h3>Burgers</h3>
+          <p>Blend de 90 g e 160 g na brasa, pão brioche e recheio que não economiza.</p>
+        </div>
+        <span class="cat-tile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="cat-tile__art"><img src="img/big-mec.jpg" alt="" loading="lazy" decoding="async"></span>
+      </a>
+
+      <a class="cat-tile cat-tile--combos" href="#catalogo" data-cat="combos" data-reveal>
+        <span class="cat-tile__spot"></span>
+        <div class="cat-tile__text">
+          <span class="cat-tile__count">6 combos</span>
+          <h3>Combos</h3>
+          <p>Para 2, 3 ou 4 pessoas, com batata e refri.</p>
+        </div>
+        <span class="cat-tile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="cat-tile__art"><img src="img/combo-kids.jpg" alt="" loading="lazy" decoding="async"></span>
+      </a>
+
+      <a class="cat-tile cat-tile--fritas" href="#catalogo" data-cat="fritas" data-reveal>
+        <span class="cat-tile__spot"></span>
+        <div class="cat-tile__text">
+          <span class="cat-tile__count">5 porções</span>
+          <h3>Fritas</h3>
+          <p>P, M e G, com cheddar e bacon.</p>
+        </div>
+        <span class="cat-tile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="cat-tile__art"><img src="img/batata-g-cheddar.jpg" alt="" loading="lazy" decoding="async"></span>
+      </a>
+
+      <a class="cat-tile cat-tile--bebidas" href="#catalogo" data-cat="bebidas" data-reveal>
+        <span class="cat-tile__spot"></span>
+        <div class="cat-tile__text">
+          <span class="cat-tile__count">7 bebidas</span>
+          <h3>Bebidas</h3>
+          <p>Refri, suco natural e água gelada.</p>
+        </div>
+        <span class="cat-tile__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <span class="cat-tile__art"><img src="img/refri-2l.jpg" alt="" loading="lazy" decoding="async"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESTAQUES ================= -->
+<section class="feat" data-tone="dark" aria-label="Destaques da semana">
+  <div class="container">
+    <div class="feat__head">
+      <h2 class="h-section" data-reveal>Destaques da <em>semana</em></h2>
+      <p class="lead" data-reveal>Os mais pedidos do balcão, prontos para sair. Escolha o ponto, adicione ao carrinho e feche no WhatsApp.</p>
+    </div>
+    <div class="feat__grid"></div>
+  </div>
+</section>
+
+<!-- ================= CATÁLOGO ================= -->
+<section class="catx" id="catalogo" aria-label="Cardápio completo">
+  <div class="container">
+    <div class="catx__head">
+      <h2 class="catx__title" data-reveal>Cardápio</h2>
+      <p class="lead catx__lead" data-reveal>Monte o pedido do seu jeito: escolha o ponto, adicione ao carrinho e finalize no WhatsApp. Pagamento em Pix, cartão ou dinheiro na entrega.</p>
+    </div>
+
+    <div class="catx__tools">
+      <div class="catx__chips" role="group" aria-label="Filtrar por categoria"></div>
+      <div class="catx__row">
+        <label class="catx__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio">
+        </label>
+        <label class="catx__sort">
+          <span>Ordenar</span>
+          <select aria-label="Ordenar cardápio">
+            <option value="pop">Mais pedidos</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="nome">Nome</option>
+          </select>
+        </label>
+        <p class="catx__count"><b>36</b> itens</p>
+      </div>
+    </div>
+
+    <div class="catx__grid"></div>
+
+    <div class="catx__empty" style="display:none">
+      <p>Não encontrei nada com esse nome.</p>
+      <button class="btn-glass glass btn-glass--sm" type="button" onclick="document.querySelector('.catx__search input').value='';document.querySelector('.catx__search input').dispatchEvent(new Event('input'))">Limpar busca</button>
+    </div>
+
+    <p class="catx__disclaimer">Imagens ilustrativas. Preços e disponibilidade podem mudar sem aviso. Consulte o WhatsApp para encomendas e combos.</p>
+  </div>
+</section>
+
+<!-- ================= COMO PEDIR ================= -->
+<section class="how" id="como-pedir" aria-label="Como pedir">
+  <div class="container">
+    <div class="how__head">
+      <h2 class="h-section" data-reveal>Pedir é <em>simples</em>.</h2>
+      <p class="lead" data-reveal>Quatro passos entre a fome e a primeira mordida. Sem cadastro, sem app, sem complicação.</p>
+    </div>
+
+    <div class="how__steps">
+      <span class="how__line"><i></i></span>
+
+      <article class="how__step" data-reveal>
+        <span class="how__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg></span>
+        <span class="how__n">01</span>
+        <h3>Escolha no site</h3>
+        <p>Navegue pelo cardápio, escolha o ponto e adicione ao carrinho.</p>
+      </article>
+
+      <article class="how__step" data-reveal>
+        <span class="how__ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></span>
+        <span class="how__n">02</span>
+        <h3>Feche no WhatsApp</h3>
+        <p>O pedido chega pronto na conversa. Só confirmar com a gente.</p>
+      </article>
+
+      <article class="how__step" data-reveal>
+        <span class="how__ico how__ico--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18"/></svg></span>
+        <span class="how__n">03</span>
+        <h3>Pague como preferir</h3>
+        <p>Pix, cartão na entrega ou dinheiro. Sem taxa escondida.</p>
+      </article>
+
+      <article class="how__step" data-reveal>
+        <span class="how__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span>
+        <span class="how__n">04</span>
+        <h3>Receba em casa</h3>
+        <p>Entrega em 40 a 60 minutos em Parauapebas ou retirada no balcão.</p>
+      </article>
+    </div>
+
+    <div class="how__band" data-reveal>
+      <div class="how__band-plate">
+        <img src="img/mec-frango.jpg" alt="Mec Frango" loading="lazy" decoding="async">
+      </div>
+      <div class="how__band-copy">
+        <h2>Procurando um combo <em>específico</em>?</h2>
+        <p>Festa, reunião ou só aquela fome fora de hora: a gente monta o combo do seu jeito e combina o horário com você.</p>
+        <a class="btn-cta btn-cta--light" href="https://wa.me/559481344055?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20MEC%20BURGER." target="_blank" rel="noopener noreferrer">
+          Fazer uma encomenda
+          <span class="btn-cta__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCAL ================= -->
+<section class="local" aria-label="Onde estamos">
+  <div class="container local__inner">
+    <h2 class="h-section" data-reveal>Hamburgueria em <em>Parauapebas</em></h2>
+    <div class="local__text" data-reveal>
+      <p>A MEC BURGER é uma hamburgueria artesanal de Parauapebas, no Pará. A brasa acende de terça a domingo, das 19h às 23h, e o pão brioche chega quentinho antes do primeiro pedido.</p>
+      <p>Trabalhamos com blend de 90 g e 160 g, cheddar derretido, bacon crocante e molho da casa. As fritas vão de 150 g a 450 g, com cheddar e bacon, e o açaí vem com toppings.</p>
+      <p>Pedidos pelo site, pelo WhatsApp <a href="https://wa.me/559481344055" target="_blank" rel="noopener noreferrer">(94) 81344-055</a> ou retirada no balcão. Para encomendas e combos, fale com a gente com antecedência.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ft" id="contato" data-tone="dark">
+  <div class="container">
+    <div class="ft__top">
+      <div class="ft__brand">
+        <p class="ft__slogan">Da garagem para o <em>mundo</em>.</p>
+        <p class="ft__text">Hamburgueria artesanal em Parauapebas, PA. Hambúrguer na brasa, pão brioche e entrega em 40 a 60 minutos.</p>
+        <div class="ft__social">
+          <a class="icon-btn glass glass--dark" href="https://wa.me/559481344055" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+          </a>
+          <a class="icon-btn glass glass--dark" href="https://instagram.com/mecburgeroficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ft__col">
+        <h3>Contato</h3>
+        <a href="https://wa.me/559481344055" target="_blank" rel="noopener noreferrer">(94) 81344-055</a>
+        <a href="https://instagram.com/mecburgeroficial" target="_blank" rel="noopener noreferrer">@mecburgeroficial</a>
+        <span>Parauapebas, PA</span>
+      </div>
+
+      <div class="ft__col">
+        <h3>Horários</h3>
+        <span>Ter a Dom · 19h às 23h</span>
+        <span>Segunda · fechado</span>
+        <span>Entrega 40–60 min</span>
+      </div>
+
+      <div class="ft__col">
+        <h3>MEC BURGER</h3>
+        <a href="#catalogo">Cardápio</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="https://wa.me/559481344055?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20MEC%20BURGER." target="_blank" rel="noopener noreferrer">Encomendas</a>
+      </div>
+    </div>
+
+    <p class="ft__giant" aria-hidden="true">mec burger</p>
+
+    <div class="ft__seo">
+      <h3>O que você encontra aqui</h3>
+      <ul>
+        <li><span class="ft__badge">Hamburgueria em Parauapebas</span></li>
+        <li><span class="ft__badge">Hambúrguer artesanal na brasa</span></li>
+        <li><span class="ft__badge">Combos para dividir</span></li>
+        <li><span class="ft__badge">Fritas com cheddar e bacon</span></li>
+        <li><span class="ft__badge">Açaí com toppings</span></li>
+        <li><span class="ft__badge">Entrega em Parauapebas</span></li>
+        <li><span class="ft__badge">Pedido pelo WhatsApp</span></li>
+      </ul>
+    </div>
+
+    <div class="ft__bottom">
+      <span>© <span id="ano">2026</span> MEC BURGER · Parauapebas, PA</span>
+      <span>Feito com fome e brasa alta.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= DOCK MOBILE ================= -->
+<nav class="dock glass" aria-label="Atalhos">
+  <a class="dock__btn" href="#inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
+    Início
+  </a>
+  <a class="dock__btn" href="#catalogo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    Cardápio
+  </a>
+  <a class="dock__btn dock__btn--wa" href="https://wa.me/559481344055" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+    Pedir
+  </a>
+  <button class="dock__btn" type="button" data-open-cart>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    Carrinho
+    <span class="badge-count" hidden>0</span>
+  </button>
+</nav>
+
+<!-- ================= CARRINHO ================= -->
+<div class="cd-scrim" aria-hidden="true"></div>
+<aside class="cd" aria-hidden="true" aria-label="Carrinho">
+  <div class="cd__head">
+    <h2>Seu pedido <small>0</small></h2>
+    <button class="icon-btn glass icon-btn--sm" type="button" data-close-cart aria-label="Fechar carrinho">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="cd__empty">
+    <span class="cd__empty-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    </span>
+    <p>Seu carrinho está vazio.<br>Escolha um burger no cardápio e volte aqui.</p>
+  </div>
+
+  <div class="cd__lines"></div>
+
+  <div class="cd__foot" style="display:none">
+    <div class="cd__form">
+      <input id="fName" type="text" placeholder="Seu nome" autocomplete="name">
+      <input id="fPhone" type="tel" placeholder="Telefone" autocomplete="tel">
+      <input id="fAddr" class="is-wide" type="text" placeholder="Endereço para entrega (rua, número, bairro)">
+      <select id="fPay" class="is-wide" aria-label="Forma de pagamento">
+        <option value="Pix">Pagamento: Pix</option>
+        <option value="Cartão na entrega">Pagamento: cartão na entrega</option>
+        <option value="Dinheiro">Pagamento: dinheiro</option>
+      </select>
+      <input id="fNote" class="is-wide" type="text" placeholder="Observação (opcional)">
+    </div>
+    <div class="cd__total">
+      <span>Total</span>
+      <div>
+        <strong>R$ 0,00</strong>
+        <small>sem taxa de entrega</small>
+      </div>
+    </div>
+    <button class="btn-cta btn-cta--block" id="checkout" type="button">
+      Fechar pedido no WhatsApp
+      <span class="btn-cta__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+    <p class="cd__note">Você confere tudo na conversa antes de pagar.</p>
+  </div>
+</aside>
+
+<!-- ================= TOAST ================= -->
+<div class="toast glass" role="status" aria-live="polite">
+  <span class="toast__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+  <span>Adicionado ao carrinho</span>
+</div>
+
+<noscript>
+  <div style="padding:24px;text-align:center;font-family:system-ui">
+    <p>Para montar o pedido, ative o JavaScript ou fale com a gente no WhatsApp: <a href="https://wa.me/559481344055">(94) 81344-055</a>.</p>
+  </div>
+</noscript>
+
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
