@@ -1804,7 +1804,7 @@ html.hdr-hidden .catx__tools{top:0}
     var CROP = {
       paoBase: [505, 468, 420, 182],
       paoTopo: [70, 320, 410, 250],
-      carne: [450, 400, 300, 187],
+      carne: [450, 500, 300, 120],
       queijo: [60, 300, 2010, 700],
       bacon: [0, 30, 368, 160],
       cebola: [80, 180, 340, 150],
@@ -1837,20 +1837,20 @@ html.hdr-hidden .catx__tools{top:0}
 
     /* geometria de cada camada no palco 400 x 400 */
     var GEO = {
-      paoBase:    { k: 'pao', c: 'paoBase', w: 180, b: 387, x: 108, r: -2 },
-      carne:      { k: 'carne', c: 'carne', w: 168, b: 327, x: 119, r: 3, f: F_CARNE },
-      carne90:    { k: 'carne', c: 'carne', w: 150, b: 327, x: 128, r: 3, f: F_CARNE },
-      frango:     { k: 'carne', c: 'carne', w: 168, b: 327, x: 119, r: 3, f: F_FRANGO },
-      queijo:     { k: 'queijo', c: 'queijo', w: 174, b: 264, x: 110, r: -3 },
-      cheddar:    { k: 'queijo', c: 'queijo', w: 174, b: 264, x: 110, r: -3, f: F_CHEDDAR },
-      coalho:     { k: 'queijo', c: 'queijo', w: 170, b: 264, x: 112, r: 2, f: F_COALHO },
-      cream:      { k: 'queijo', c: 'queijo', w: 170, b: 264, x: 112, r: 2, f: F_CREAM },
-      bacon:      { k: 'bacon', c: 'bacon', w: 150, b: 232, x: 127, r: 2, f: F_BACON },
-      cebola:     { k: 'cebola', c: 'cebola', w: 150, b: 205, x: 123, r: -2 },
-      cebolaRoxa: { k: 'cebolaRoxa', c: 'cebolaRoxa', w: 170, b: 205, x: 113, r: -2 },
-      alface:     { k: 'alface', c: 'alface', w: 165, b: 178, x: 119, r: 2 },
-      tomate:     { k: 'tomate', c: 'tomate', w: 168, b: 151, x: 114, r: -2 },
-      paoTopo:    { k: 'pao', c: 'paoTopo', w: 180, b: 124, x: 112, r: 2 }
+      paoBase:    { k: 'pao', c: 'paoBase', w: 250, x: 73, r: -2 },
+      carne:      { k: 'carne', c: 'carne', w: 240, x: 83, r: 3, f: F_CARNE },
+      carne90:    { k: 'carne', c: 'carne', w: 210, x: 98, r: 3, f: F_CARNE },
+      frango:     { k: 'carne', c: 'carne', w: 240, x: 83, r: 3, f: F_FRANGO },
+      queijo:     { k: 'queijo', c: 'queijo', w: 250, x: 72, r: -3 },
+      cheddar:    { k: 'queijo', c: 'queijo', w: 250, x: 72, r: -3, f: F_CHEDDAR },
+      coalho:     { k: 'queijo', c: 'queijo', w: 240, x: 82, r: 2, f: F_COALHO },
+      cream:      { k: 'queijo', c: 'queijo', w: 240, x: 82, r: 2, f: F_CREAM },
+      bacon:      { k: 'bacon', c: 'bacon', w: 220, x: 92, r: 2, f: F_BACON },
+      cebola:     { k: 'cebola', c: 'cebola', w: 220, x: 88, r: -2 },
+      cebolaRoxa: { k: 'cebolaRoxa', c: 'cebolaRoxa', w: 240, x: 78, r: -2 },
+      alface:     { k: 'alface', c: 'alface', w: 240, x: 82, r: 2 },
+      tomate:     { k: 'tomate', c: 'tomate', w: 240, x: 78, r: -2 },
+      paoTopo:    { k: 'pao', c: 'paoTopo', w: 250, x: 77, r: 2 }
     };
 
     /* cada receita sai da descrição do item no cardápio */
@@ -1872,15 +1872,12 @@ html.hdr-hidden .catx__tools{top:0}
     };
 
     function burger(list) {
-      var out = [], d = 0.05, used = {};
+      var out = [], d = 0.05, b = 395;
       list.forEach(function (t) {
         var g = GEO[t];
         if (!g) return;
-        var n = used[g.b] || 0;
-        used[g.b] = n + 1;
-        var b = g.b - n * 16;
-        var r = g.r + (n ? (n % 2 ? 4 : -4) : 0);
-        out.push(layer(g.k, g.c, g.x, b, g.w, d, r, g.f));
+        out.push(layer(g.k, g.c, g.x, b, g.w, d, g.r, g.f));
+        b -= 30;
         d += 0.15;
       });
       return out.join('');
