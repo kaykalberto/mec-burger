@@ -654,7 +654,8 @@ html.hdr-hidden .catx__tools{top:0}
 
 .hero__stack{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(64vh,640px);height:min(64vh,640px);max-width:min(36vw,560px);z-index:2;overflow:visible;pointer-events:none;opacity:0;transition:opacity .25s}
 .hero__stack.is-on{opacity:1}
-.hero__stack .ly{opacity:0;transform-box:fill-box;transform-origin:center;animation:lyFall .9s cubic-bezier(.2,.85,.3,1.1) forwards;animation-delay:var(--d,0s)}
+.hero__stack .stk{position:absolute;inset:0;transform:scale(.95);transform-origin:center}
+.hero__stack .ly{position:absolute;opacity:0;background-repeat:no-repeat;transform-origin:center;animation:lyFall .9s cubic-bezier(.2,.85,.3,1.1) forwards;animation-delay:var(--d,0s)}
 @keyframes lyFall{0%{opacity:0;transform:translateY(-460px) rotate(var(--r,0deg))}10%{opacity:1}72%{transform:translateY(10px) rotate(0deg)}86%{transform:translateY(-6px) rotate(0deg)}100%{opacity:1;transform:translateY(0) rotate(0deg)}}
 .hero__img.is-wait{opacity:0}
 
@@ -1751,89 +1752,85 @@ html.hdr-hidden .catx__tools{top:0}
   }
 
 
-  /* ---------------- Capa: ingredientes caindo ---------------- */
+  /* ---------------- Capa: ingredientes reais caindo ---------------- */
   var STACK = (function () {
-    var DEFS = '<defs>' +
-      '<linearGradient id="sBun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c877"/><stop offset="1" stop-color="#d98a2b"/></linearGradient>' +
-      '<linearGradient id="sBunTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd58a"/><stop offset=".55" stop-color="#f0a83f"/><stop offset="1" stop-color="#d07f22"/></linearGradient>' +
-      '<linearGradient id="sPatty" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4522"/><stop offset="1" stop-color="#4a2410"/></linearGradient>' +
-      '<linearGradient id="sChicken" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b25c"/><stop offset="1" stop-color="#c07f2a"/></linearGradient>' +
-      '<linearGradient id="sCheese" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f5a623"/></linearGradient>' +
-      '<linearGradient id="sLettuce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd14f"/><stop offset="1" stop-color="#4e9a2a"/></linearGradient>' +
-      '<linearGradient id="sTomato" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f05545"/><stop offset="1" stop-color="#c0392b"/></linearGradient>' +
-      '<linearGradient id="sBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8402f"/><stop offset="1" stop-color="#b3261a"/></linearGradient>' +
-      '<linearGradient id="sFry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#e8a92c"/></linearGradient>' +
-      '<linearGradient id="sCup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdcdc"/></linearGradient>' +
-      '</defs>';
+    var IMG = {
+      pao: 'img/ing/pao-halves.png',
+      carne: 'img/ing/carne.png',
+      queijo: 'img/ing/queijo-fatia.png',
+      bacon: 'img/ing/bacon-tiras.png',
+      cebola: 'img/ing/cebola.png',
+      alface: 'img/ing/alface.png',
+      tomate: 'img/ing/tomate-fatia.png',
+      batata: 'img/ing/batata.png',
+      copo: 'img/ing/copo-3e7bf796.png'
+    };
+    var SIZE = {
+      pao: [980, 980], carne: [980, 980], queijo: [2111, 1200], bacon: [368, 239],
+      cebola: [500, 500], alface: [283, 260], tomate: [2363, 1477], batata: [776, 441], copo: [940, 845]
+    };
+    var CROP = {
+      paoBase: [505, 468, 420, 182],
+      paoTopo: [70, 320, 410, 250],
+      carne: [450, 400, 300, 187],
+      queijo: [60, 300, 2010, 700],
+      bacon: [0, 30, 368, 160],
+      cebola: [80, 180, 340, 150],
+      alface: [0, 70, 283, 110],
+      tomate: [0, 300, 2363, 900],
+      batata: [40, 10, 700, 360],
+      copo: [0, 0, 940, 845]
+    };
 
-    var BUN_BOTTOM = '<path d="M68 288 Q68 280 78 280 H322 Q332 280 332 288 V302 Q332 325 300 325 H100 Q68 325 68 302 Z" fill="url(#sBun)"/><path d="M68 300 H332 V306 Q332 325 300 325 H100 Q68 325 68 306 Z" fill="#a85f14" opacity=".28"/>';
-    var PATTY = '<rect x="60" y="252" width="280" height="40" rx="20" fill="url(#sPatty)"/><g fill="#2e1408" opacity=".35"><ellipse cx="110" cy="268" rx="14" ry="5"/><ellipse cx="170" cy="280" rx="18" ry="5"/><ellipse cx="240" cy="266" rx="16" ry="5"/><ellipse cx="300" cy="278" rx="12" ry="4"/></g>';
-    var CHICKEN = '<rect x="60" y="252" width="280" height="40" rx="20" fill="url(#sChicken)"/><g fill="#a86a1c" opacity=".35"><ellipse cx="110" cy="268" rx="14" ry="5"/><ellipse cx="170" cy="280" rx="18" ry="5"/><ellipse cx="240" cy="266" rx="16" ry="5"/><ellipse cx="300" cy="278" rx="12" ry="4"/></g>';
-    var CHEESE = '<path d="M62 240 H338 V252 Q330 272 312 258 Q296 280 276 260 Q258 276 240 258 Q222 278 202 260 Q184 276 166 258 Q148 278 128 260 Q110 274 92 258 Q78 268 62 252 Z" fill="url(#sCheese)"/>';
-    var CHEDDAR = '<path d="M70 244 Q100 232 130 244 Q160 256 190 244 Q220 232 250 244 Q280 256 310 244 Q325 238 332 246 V256 Q300 272 260 260 Q220 248 180 262 Q140 274 100 260 Q80 254 70 256 Z" fill="#ffb52e"/>';
-    var BACON = '<path d="M66 234 Q100 222 134 234 T202 234 T270 234 T334 234" stroke="#b03a2e" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M66 234 Q100 222 134 234 T202 234 T270 234 T334 234" stroke="#f3c9b0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".85"/><path d="M74 248 Q108 236 142 248 T210 248 T278 248 T326 248" stroke="#9c2f24" stroke-width="11" fill="none" stroke-linecap="round"/>';
-    var ONION = '<path d="M80 228 Q120 216 160 228 T240 228 T320 228" stroke="#c98a3a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M90 238 Q130 226 170 238 T250 238 T310 238" stroke="#a86a22" stroke-width="6" fill="none" stroke-linecap="round"/>';
-    var LETTUCE = '<path d="M62 216 Q80 198 104 212 Q126 196 150 212 Q172 196 196 212 Q218 196 242 212 Q264 196 288 212 Q310 198 338 216 V228 Q310 242 288 230 Q264 244 242 230 Q218 244 196 230 Q172 244 150 230 Q126 244 104 230 Q80 242 62 228 Z" fill="url(#sLettuce)"/>';
-    var TOMATO = '<rect x="70" y="198" width="118" height="20" rx="10" fill="url(#sTomato)"/><rect x="212" y="198" width="118" height="20" rx="10" fill="url(#sTomato)"/>';
-    var BUN_TOP = '<path d="M66 202 Q66 100 200 100 Q334 100 334 202 Q334 210 326 210 H74 Q66 210 66 202 Z" fill="url(#sBunTop)"/>' +
-      '<g fill="#fff3d6" opacity=".92">' +
-      '<ellipse cx="140" cy="150" rx="7" ry="3.5" transform="rotate(-20 140 150)"/>' +
-      '<ellipse cx="200" cy="132" rx="7" ry="3.5" transform="rotate(5 200 132)"/>' +
-      '<ellipse cx="258" cy="152" rx="7" ry="3.5" transform="rotate(22 258 152)"/>' +
-      '<ellipse cx="110" cy="180" rx="7" ry="3.5" transform="rotate(-30 110 180)"/>' +
-      '<ellipse cx="170" cy="176" rx="7" ry="3.5" transform="rotate(-8 170 176)"/>' +
-      '<ellipse cx="232" cy="178" rx="7" ry="3.5" transform="rotate(12 232 178)"/>' +
-      '<ellipse cx="292" cy="182" rx="7" ry="3.5" transform="rotate(30 292 182)"/>' +
-      '</g>';
-
-    var FRY_BOX = '<path d="M112 250 H288 L272 350 H128 Z" fill="url(#sBox)"/><path d="M112 250 H288 L284 274 H116 Z" fill="#fff" opacity=".92"/><text x="200" y="322" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="30" font-weight="800" fill="#fff" letter-spacing="1">MEC</text>';
-    var CUP = '<path d="M150 150 H250 L236 330 H164 Z" fill="url(#sCup)"/><path d="M150 150 H250 L246 196 H154 Z" fill="#e8402f"/><rect x="196" y="86" width="9" height="80" rx="4.5" fill="#e8402f"/><path d="M146 150 H254 V162 H146 Z" fill="#f2f2f2"/>';
-
-    function ly(inner, d, r) {
-      return '<g class="ly" style="--d:' + d.toFixed(2) + 's;--r:' + (r || 0) + 'deg">' + inner + '</g>';
+    function layer(key, cropKey, x, bottom, w, d, r, filter) {
+      var c = CROP[cropKey], s = SIZE[key];
+      var h = w * c[3] / c[2];
+      var y = bottom - h;
+      var bs = (s[0] / c[2] * 100).toFixed(1) + '% ' + (s[1] / c[3] * 100).toFixed(1) + '%';
+      var bx = (s[0] - c[2]) ? (c[0] / (s[0] - c[2]) * 100) : 0;
+      var by = (s[1] - c[3]) ? (c[1] / (s[1] - c[3]) * 100) : 0;
+      var st = 'left:' + (x / 4).toFixed(2) + '%;top:' + (y / 4).toFixed(2) + '%;width:' + (w / 4).toFixed(2) + '%;height:' + (h / 4).toFixed(2) + '%;' +
+        'background-image:url(' + IMG[key] + ');background-size:' + bs + ';background-position:' + bx.toFixed(1) + '% ' + by.toFixed(1) + '%;';
+      if (filter) st += 'filter:' + filter + ';';
+      return '<div class="ly" style="--d:' + d.toFixed(2) + 's;--r:' + (r || 0) + 'deg;' + st + '"></div>';
     }
+
+    var F_CARNE = 'brightness(.62) saturate(.85) contrast(1.12) sepia(.22)';
+    var F_FRANGO = 'sepia(.55) saturate(1.5) brightness(1.12) hue-rotate(-8deg)';
+    var F_BACON = 'brightness(.82) saturate(1.25) contrast(1.1) sepia(.3)';
 
     function burger(o) {
       o = o || {};
-      var seq = [BUN_BOTTOM, o.chicken ? CHICKEN : PATTY];
-      if (o.cheddar) seq.push(CHEDDAR);
-      if (o.cheese) seq.push(CHEESE);
-      if (o.bacon) seq.push(BACON);
-      if (o.onion) seq.push(ONION);
-      if (o.lettuce) seq.push(LETTUCE);
-      if (o.tomato) seq.push(TOMATO);
-      seq.push(BUN_TOP);
-      return seq.map(function (s, i) { return ly(s, 0.05 + i * 0.15, i % 2 ? 3 : -3); }).join('');
+      var out = [], d = 0.05;
+      out.push(layer('pao', 'paoBase', 100, 387, 200, d, -2)); d += 0.15;
+      out.push(layer('carne', 'carne', 106, 320, 187, d, 3, o.chicken ? F_FRANGO : F_CARNE)); d += 0.15;
+      if (o.cheddar || o.cheese) { out.push(layer('queijo', 'queijo', 104, 250, 193, d, -3)); d += 0.15; }
+      if (o.bacon) { out.push(layer('bacon', 'bacon', 116, 215, 167, d, 2, F_BACON)); d += 0.15; }
+      if (o.onion) { out.push(layer('cebola', 'cebola', 116, 185, 167, d, -2)); d += 0.15; }
+      if (o.lettuce) { out.push(layer('alface', 'alface', 108, 155, 183, d, 2)); d += 0.15; }
+      if (o.tomato) { out.push(layer('tomate', 'tomate', 106, 125, 187, d, -2)); d += 0.15; }
+      out.push(layer('pao', 'paoTopo', 100, 95, 200, d, 2));
+      return out.join('');
     }
-
-    var FRIES = [
-      [150, 196, -14], [176, 186, -6], [200, 180, 2], [226, 188, 8], [250, 198, 15],
-      [162, 214, -10], [190, 206, -2], [216, 208, 6], [242, 216, 12], [200, 222, 0]
-    ];
 
     function fries(o) {
       o = o || {};
       var out = [];
-      FRIES.forEach(function (f, i) {
-        out.push(ly('<rect x="' + (f[0] - 7) + '" y="' + f[1] + '" width="14" height="74" rx="6" fill="url(#sFry)" transform="rotate(' + f[2] + ' ' + f[0] + ' ' + (f[1] + 37) + ')"/>', 0.3 + i * 0.08, 0));
-      });
-      if (o.cheddar) {
-        out.push(ly('<path d="M120 214 Q150 200 180 214 Q210 228 240 214 Q262 204 280 214 V232 Q250 250 210 238 Q170 226 130 240 Q118 232 120 214 Z" fill="#ffb52e"/>', 1.15, 0));
-      }
-      if (o.bacon) {
-        var bits = [[150, 200], [186, 190], [222, 196], [252, 206], [170, 214], [206, 210], [238, 220]];
-        bits.forEach(function (b, i) {
-          out.push(ly('<rect x="' + (b[0] - 9) + '" y="' + b[1] + '" width="18" height="12" rx="3" fill="#b03a2e" transform="rotate(' + ((i % 3) * 12 - 12) + ' ' + b[0] + ' ' + b[1] + ')"/>', 1.3 + i * 0.07, 0));
-        });
-      }
-      out.push(ly(FRY_BOX, 0.05, 0));
+      out.push('<div class="ly" style="--d:0.05s;--r:0deg;left:31%;top:62%;width:38%;height:33%;background:linear-gradient(180deg,#e8402f,#b3261a);border-radius:4% 4% 10% 10%"></div>');
+      out.push(layer('batata', 'batata', 80, 380, 240, 0.15, -2));
+      if (o.cheddar) out.push(layer('queijo', 'queijo', 90, 300, 220, 0.35, 2));
+      if (o.bacon) out.push(layer('bacon', 'bacon', 110, 270, 180, 0.5, -2, F_BACON));
       return out.join('');
     }
 
+    function cup() {
+      return layer('copo', 'copo', 250, 380, 120, 0.3, 2);
+    }
+
     function combo() {
-      return '<g transform="translate(-20,40) scale(.7)">' + burger({ cheese: true, bacon: true, onion: true }) + '</g>' +
-        '<g transform="translate(150,170) scale(.5)">' + fries({}) + '</g>' +
-        '<g transform="translate(250,60) scale(.5)">' + ly(CUP, 0.9, 0) + '</g>';
+      return '<div class="stk" style="transform:scale(.6);transform-origin:20% 70%">' + burger({ cheddar: true, bacon: true, onion: true }) + '</div>' +
+        '<div class="stk" style="transform:scale(.5);transform-origin:75% 85%">' + fries({}) + '</div>' +
+        '<div class="stk" style="transform:scale(.5);transform-origin:95% 40%">' + cup() + '</div>';
     }
 
     var KINDS = {
@@ -1847,7 +1844,7 @@ html.hdr-hidden .catx__tools{top:0}
 
     function build(kind) {
       var f = KINDS[kind] || KINDS['big-mec'];
-      return DEFS + f();
+      return '<div class="stk">' + f() + '</div>';
     }
 
     function dur(kind) {
