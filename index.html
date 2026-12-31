@@ -1908,17 +1908,8 @@ html.hdr-hidden .catx__tools{top:0}
   var stackTimer = null;
 
   function playStack(s) {
-    if (!heroStack) return;
-    heroStack.innerHTML = STACK.build(s.stack);
-    heroStack.classList.remove('is-on');
-    void heroStack.getBoundingClientRect();
-    heroStack.classList.add('is-on');
-    heroImg.classList.add('is-wait');
-    clearTimeout(stackTimer);
-    stackTimer = setTimeout(function () {
-      heroImg.classList.remove('is-wait');
-      heroStack.classList.remove('is-on');
-    }, STACK.dur(s.stack));
+    if (heroStack) { heroStack.classList.remove('is-on'); heroStack.innerHTML = ''; }
+    heroImg.classList.remove('is-wait');
   }
 
   function renderHero(animate) {
