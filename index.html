@@ -632,6 +632,26 @@ html.hdr-hidden .catx__tools{top:0}
 /* sem assinatura do Jota no rodapé */
 [class*="jota-badge"],[id*="jota-badge"],[class*="jota-credit"],[id*="jota-credit"],[class*="powered-by-jota"],a[href*="jota.ai"],.brand-strip,.jota-bar,.jb-text,[class*="jota-bar"],[id*="jota-bar"]{display:none!important}
 
+/* opções por grupo (ponto, molho, adicionais) */
+.pc__quickspec{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc__opts{display:grid;gap:8px;margin-top:2px}
+.pc__grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pc__grplabel{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:56px}
+.pc__optval{font-size:12.5px;font-weight:600;color:#4a4a50}
+.pc__grp .pc__swatches{margin-top:0}
+.pc__grp--multi{display:block}
+.pc__addbtn{width:100%;display:flex;align-items:center;gap:8px;background:#f4f4f6;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.pc__addbtn small{font-weight:600;color:var(--muted);font-size:12px;margin-left:auto}
+.pc__addbtn svg{width:16px;height:16px;flex:none;transition:transform .25s}
+.pc__addbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.pc__addlist{margin-top:6px;max-height:190px;overflow:auto;border:1px solid #ececef;border-radius:12px;padding:4px 10px;display:grid;gap:2px}
+.pc__addlist[hidden]{display:none}
+.pc__addopt{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;cursor:pointer;border-bottom:1px solid #f2f2f4}
+.pc__addopt:last-child{border-bottom:0}
+.pc__addopt input{width:16px;height:16px;accent-color:var(--orange);flex:none}
+.pc__addopt span{flex:1}
+.pc__addopt em{font-style:normal;font-weight:700;color:var(--orange);font-size:12.5px;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -1170,7 +1190,7 @@ html.hdr-hidden .catx__tools{top:0}
 </noscript>
 
 <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
-<script>
+<script defer>
 /* =========================================================
    MEC BURGER — interações
    ========================================================= */
@@ -1191,9 +1211,43 @@ html.hdr-hidden .catx__tools{top:0}
     { label: 'Bem passado', color: '#7a4a2b' }
   ];
   var MOLHO = [
-    { label: 'Molho especial', color: '#f5a623' },
     { label: 'Maionese verde', color: '#4f8a3d' },
-    { label: 'Sem molho', color: '#c9c9cf' }
+    { label: 'Molho especial', color: '#f5a623' },
+    { label: 'Ketchup (4 sachês)', color: '#c0392b' },
+    { label: 'Nenhum', color: '#c9c9cf' }
+  ];
+  var ADICIONAIS = [
+    { label: 'Bacon', price: 6 },
+    { label: 'Carne 160g + muçarela', price: 12 },
+    { label: 'Cebola caramelizada', price: 4 },
+    { label: 'Muçarela', price: 5 },
+    { label: 'Picles de pepino', price: 3 },
+    { label: 'Tomate', price: 2 },
+    { label: 'Cream cheese', price: 5 },
+    { label: 'Frango 160g + muçarela', price: 11 },
+    { label: 'Abacaxi grelhado', price: 3 },
+    { label: 'Queijo coalho', price: 7 },
+    { label: 'Creme de cheddar', price: 5 },
+    { label: 'Ovo', price: 3 },
+    { label: 'Alface', price: 2 },
+    { label: 'Cebola roxa', price: 2 },
+    { label: 'Banana grelhada', price: 4 },
+    { label: 'Geleia de pimenta', price: 4 },
+    { label: 'Anéis de cebola empanada', price: 5 },
+    { label: 'Molho extra: maionese verde (30 ml)', price: 3 },
+    { label: 'Molho extra: molho especial (30 ml)', price: 3 },
+    { label: 'Molho extra: ketchup (4 sachês)', price: 3 },
+    { label: 'Molho extra: geleia de pimenta (30 ml)', price: 4 }
+  ];
+  var TAMANHO_BATATA = [
+    { label: 'P · 150 g', color: '#f5a623', price: 12 },
+    { label: 'M · 250 g', color: '#e08a24', price: 17.9 },
+    { label: 'G · 450 g', color: '#c0392b', price: 27.9 }
+  ];
+  var TAMANHO_BATATA_CHEEDAR = [
+    { label: 'P · 150 g', color: '#f5a623', price: 22.9 },
+    { label: 'M · 250 g', color: '#e08a24', price: 27.9 },
+    { label: 'G · 450 g', color: '#c0392b', price: 37.9 }
   ];
   var SABOR_SUCO = [
     { label: 'Acerola', color: '#d94b4b' },
@@ -1387,39 +1441,24 @@ html.hdr-hidden .catx__tools{top:0}
 
     /* ---------- Fritas ---------- */
     {
-      id: 'batata-p', name: 'Batata P', cat: 'fritas', catLabel: 'Fritas', tag: '150 g',
+      id: 'batata-simples', name: 'Porção simples', cat: 'fritas', catLabel: 'Fritas', tag: 'P, M ou G',
       price: 12, old: 0, img: 'img/batata-p.jpg', badge: '',
-      desc: 'Porção de 150 g, leve, sequinha e crocante.',
-      specs: ['150 g', 'Crocante', 'Serve 1 pessoa'],
-      optName: 'Molho', opts: MOLHO
+      desc: 'Batata frita leve, sequinha e crocante. Escolha o tamanho e o molho.',
+      specs: ['P 150 g', 'M 250 g', 'G 450 g'],
+      groups: [
+        { name: 'Tamanho', opts: TAMANHO_BATATA, abs: true },
+        { name: 'Molho', opts: MOLHO }
+      ]
     },
     {
-      id: 'batata-m', name: 'Batata M', cat: 'fritas', catLabel: 'Fritas', tag: '250 g',
-      price: 17.9, old: 0, img: 'img/batata-m.jpg', badge: '',
-      desc: 'Porção de 250 g, leve, sequinha e crocante. Acompanha molho especial ou maionese verde grátis.',
-      specs: ['250 g', 'Molho grátis', 'Serve 2 pessoas'],
-      optName: 'Molho', opts: MOLHO
-    },
-    {
-      id: 'batata-g', name: 'Batata G', cat: 'fritas', catLabel: 'Fritas', tag: '450 g',
-      price: 27.9, old: 0, img: 'img/batata-g.jpg', badge: '',
-      desc: 'Porção de 450 g, leve, sequinha e crocante. Acompanha molho especial ou maionese verde grátis.',
-      specs: ['450 g', 'Molho grátis', 'Serve 3 pessoas'],
-      optName: 'Molho', opts: MOLHO
-    },
-    {
-      id: 'batata-m-cheddar', name: 'Batata M com cheddar e bacon', cat: 'fritas', catLabel: 'Fritas', tag: '250 g',
-      price: 27.9, old: 0, img: 'img/batata-m-cheddar.jpg', badge: '',
-      desc: 'Porção de 250 g coberta com cheddar cremoso e bacon em cubos. Acompanha molho especial ou maionese verde grátis.',
-      specs: ['250 g', 'Cheddar e bacon', 'Molho grátis'],
-      optName: 'Molho', opts: MOLHO
-    },
-    {
-      id: 'batata-g-cheddar', name: 'Batata G com cheddar e bacon', cat: 'fritas', catLabel: 'Fritas', tag: '450 g',
-      price: 37.9, old: 0, img: 'img/batata-g-cheddar.jpg', badge: 'Mais pedido',
-      desc: 'Porção de 450 g coberta com cheddar cremoso e bacon em cubos. Acompanha molho especial ou maionese verde grátis.',
-      specs: ['450 g', 'Cheddar e bacon', 'Molho grátis'],
-      optName: 'Molho', opts: MOLHO
+      id: 'batata-cheddar', name: 'Batata com bacon e cheddar', cat: 'fritas', catLabel: 'Fritas', tag: 'P, M ou G',
+      price: 22.9, old: 0, img: 'img/batata-m-cheddar.jpg', badge: 'Mais pedido',
+      desc: 'Batata frita coberta com cheddar cremoso e bacon em cubos. Escolha o tamanho e o molho.',
+      specs: ['Cheddar cremoso', 'Bacon em cubos', 'Molho grátis'],
+      groups: [
+        { name: 'Tamanho', opts: TAMANHO_BATATA_CHEEDAR, abs: true },
+        { name: 'Molho', opts: MOLHO }
+      ]
     },
 
     /* ---------- Açaí ---------- */
@@ -1534,7 +1573,22 @@ html.hdr-hidden .catx__tools{top:0}
   ];
 
   var byId = {};
-  PRODUCTS.forEach(function (p) { byId[p.id] = p; });
+  PRODUCTS.forEach(function (p) {
+    if (!p.groups) {
+      if (p.cat === 'carne160' || p.cat === 'carne90' || p.cat === 'frango') {
+        var adds = ADICIONAIS.slice();
+        if (p.id === 'mec-brabo') adds.push({ label: 'Molho extra: billy jack (30 ml)', price: 4 });
+        p.groups = [
+          { name: 'Ponto', opts: PONTO },
+          { name: 'Molho', opts: MOLHO },
+          { name: 'Adicionais', opts: adds, multi: true }
+        ];
+      } else {
+        p.groups = [{ name: p.optName, opts: p.opts }];
+      }
+    }
+    byId[p.id] = p;
+  });
 
   /* ---------------- Carrinho ---------------- */
   var cart = [];
@@ -1546,14 +1600,45 @@ html.hdr-hidden .catx__tools{top:0}
   function cartCount() { return cart.reduce(function (a, i) { return a + i.qty; }, 0); }
   function cartTotal() { return cart.reduce(function (a, i) { return a + i.price * i.qty; }, 0); }
 
-  function addToCart(id, optIndex, qty) {
+  var selState = {};
+  var openAdd = {};
+
+  function selOf(p) {
+    if (!selState[p.id]) {
+      selState[p.id] = p.groups.map(function (g) { return g.multi ? [] : [0]; });
+    }
+    return selState[p.id];
+  }
+  function priceFor(p, sel) {
+    var total = p.price;
+    p.groups.forEach(function (g, gi) {
+      var s = sel[gi] || [];
+      if (g.abs) { total = g.opts[s.length ? s[0] : 0].price; }
+      else { s.forEach(function (i) { total += (g.opts[i].price || 0); }); }
+    });
+    return total;
+  }
+  function optLabel(p, sel) {
+    var parts = [];
+    p.groups.forEach(function (g, gi) {
+      var s = sel[gi] || [];
+      if (!s.length) return;
+      if (g.multi) parts.push(s.map(function (i) { return g.opts[i].label; }).join(', '));
+      else parts.push(g.opts[s[0]].label);
+    });
+    return parts.join(' · ');
+  }
+
+  function addToCart(id, sel, qty) {
     var p = byId[id];
     if (!p) return;
-    var opt = p.opts[optIndex || 0].label;
+    sel = sel || selOf(p);
+    var opt = optLabel(p, sel);
+    var price = priceFor(p, sel);
     var key = id + '|' + opt;
     var found = cart.filter(function (i) { return i.key === key; })[0];
     if (found) found.qty += (qty || 1);
-    else cart.push({ key: key, id: id, name: p.name, img: p.img, price: p.price, opt: opt, qty: qty || 1 });
+    else cart.push({ key: key, id: id, name: p.name, img: p.img, price: price, opt: opt, qty: qty || 1 });
     saveCart();
     renderCart();
     toast(p.name + ' no carrinho');
@@ -1768,7 +1853,7 @@ html.hdr-hidden .catx__tools{top:0}
   /* ---------------- Destaques ---------------- */
   var featGrid = $('.feat__grid');
   if (featGrid) {
-    var featIds = ['big-mec', 'mec-brabo', 'mec-frango', 'batata-g-cheddar'];
+    var featIds = ['big-mec', 'mec-brabo', 'mec-frango', 'batata-cheddar'];
     featGrid.innerHTML = featIds.map(function (id) {
       var p = byId[id];
       return '<article class="fcard" data-id="' + p.id + '">' +
@@ -1780,12 +1865,12 @@ html.hdr-hidden .catx__tools{top:0}
           '<p class="fcard__brand">MEC BURGER <span>·</span> ' + p.tag + '</p>' +
           '<h3 class="fcard__title">' + p.name + '</h3>' +
           '<div class="fcard__colors">' +
-            '<div class="fcard__sw" role="radiogroup" aria-label="' + p.optName + '">' +
-              p.opts.map(function (o, i) {
+            '<div class="fcard__sw" role="radiogroup" aria-label="' + p.groups[0].name + '">' +
+              p.groups[0].opts.map(function (o, i) {
                 return '<button type="button" role="radio" aria-checked="' + (i === 0) + '" style="--sw:' + o.color + '" aria-label="' + o.label + '" data-i="' + i + '"></button>';
               }).join('') +
             '</div>' +
-            '<span class="fcard__opt">' + p.opts[0].label + '</span>' +
+            '<span class="fcard__opt">' + p.groups[0].opts[0].label + '</span>' +
           '</div>' +
           '<ul class="fcard__specs">' +
             p.specs.map(function (s) {
@@ -1814,12 +1899,18 @@ html.hdr-hidden .catx__tools{top:0}
       var sw = e.target.closest('.fcard__sw button');
       if (sw) {
         $$('.fcard__sw button', card).forEach(function (b) { b.setAttribute('aria-checked', b === sw); });
-        $('.fcard__opt', card).textContent = p.opts[+sw.dataset.i].label;
+        $('.fcard__opt', card).textContent = p.groups[0].opts[+sw.dataset.i].label;
+        var s0 = selOf(p);
+        s0[0] = [+sw.dataset.i];
+        var pr = $('.fcard__price strong', card);
+        if (pr) pr.textContent = money(priceFor(p, s0));
         return;
       }
       if (e.target.closest('[data-act="add"]')) {
         var idx = $$('.fcard__sw button', card).findIndex(function (b) { return b.getAttribute('aria-checked') === 'true'; });
-        addToCart(p.id, idx < 0 ? 0 : idx, 1);
+        var sel = selOf(p);
+        sel[0] = [idx < 0 ? 0 : idx];
+        addToCart(p.id, sel, 1);
         openCart();
       }
     });
@@ -1833,10 +1924,40 @@ html.hdr-hidden .catx__tools{top:0}
   var countEl = $('.catx__count b');
   var emptyEl = $('.catx__empty');
   var filter = 'todos', query = '', sort = 'pop';
-  var selOpt = {};
+  function groupHTML(p, g, gi, sel) {
+    if (g.multi) {
+      var chosen = sel[gi] || [];
+      var extra = chosen.reduce(function (a, i) { return a + (g.opts[i].price || 0); }, 0);
+      var open = !!openAdd[p.id];
+      return '<div class="pc__grp pc__grp--multi" data-g="' + gi + '">' +
+        '<button type="button" class="pc__addbtn" data-act="toggle" aria-expanded="' + open + '">' +
+          '<span>' + g.name + '</span>' +
+          '<small>' + (chosen.length ? chosen.length + ' selecionado' + (chosen.length > 1 ? 's' : '') + ' · +' + money(extra) : 'opcional') + '</small>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>' +
+        '</button>' +
+        '<div class="pc__addlist"' + (open ? '' : ' hidden') + '>' +
+          g.opts.map(function (o, i) {
+            return '<label class="pc__addopt"><input type="checkbox" data-g="' + gi + '" data-i="' + i + '"' + (chosen.indexOf(i) > -1 ? ' checked' : '') + '>' +
+              '<span>' + o.label + '</span><em>+ ' + money(o.price) + '</em></label>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    }
+    var cur = sel[gi] && sel[gi].length ? sel[gi][0] : 0;
+    return '<div class="pc__grp" data-g="' + gi + '">' +
+      '<span class="pc__grplabel">' + g.name + '</span>' +
+      '<div class="pc__swatches" role="radiogroup" aria-label="' + g.name + '">' +
+        g.opts.map(function (o, i) {
+          return '<button type="button" class="pc__sw" role="radio" aria-checked="' + (i === cur) + '" style="--sw:' + (o.color || '#ccc') + '" aria-label="' + o.label + '" data-g="' + gi + '" data-i="' + i + '"></button>';
+        }).join('') +
+      '</div>' +
+      '<span class="pc__optval">' + g.opts[cur].label + '</span>' +
+    '</div>';
+  }
 
   function cardHTML(p) {
-    var oi = selOpt[p.id] || 0;
+    var sel = selOf(p);
+    var price = priceFor(p, sel);
     return '<article class="pc" data-id="' + p.id + '" data-cat="' + p.cat + '">' +
       '<div class="pc__media">' +
         '<div class="pc__tilt"><img src="' + p.img + '" alt="' + p.name + '" loading="lazy" decoding="async"></div>' +
@@ -1852,16 +1973,14 @@ html.hdr-hidden .catx__tools{top:0}
       '<div class="pc__body">' +
         '<p class="pc__meta">' + p.catLabel + ' <span>·</span> ' + p.tag + '</p>' +
         '<h3 class="pc__name">' + p.name + '</h3>' +
-        '<p class="pc__quickspec">' + p.optName + ': ' + p.opts[oi].label + '</p>' +
-        '<div class="pc__swatches" role="radiogroup" aria-label="' + p.optName + '">' +
-          p.opts.map(function (o, i) {
-            return '<button type="button" class="pc__sw" role="radio" aria-checked="' + (i === oi) + '" style="--sw:' + o.color + '" aria-label="' + o.label + '" data-i="' + i + '"></button>';
-          }).join('') +
+        '<p class="pc__quickspec">' + p.desc + '</p>' +
+        '<div class="pc__opts">' +
+          p.groups.map(function (g, gi) { return groupHTML(p, g, gi, sel); }).join('') +
         '</div>' +
         '<div class="pc__foot">' +
           '<div class="pc__price">' +
             (p.old ? '<s>' + money(p.old) + '</s>' : '') +
-            '<strong>' + money(p.price) + '</strong>' +
+            '<strong>' + money(price) + '</strong>' +
             '<small>no Pix ou cartão</small>' +
           '</div>' +
           '<button type="button" class="pc__add" data-act="add">Adicionar ' +
@@ -1927,16 +2046,36 @@ html.hdr-hidden .catx__tools{top:0}
       var card = e.target.closest('.pc');
       if (!card) return;
       var p = byId[card.dataset.id];
+      var sel = selOf(p);
       var sw = e.target.closest('.pc__sw');
       if (sw) {
-        selOpt[p.id] = +sw.dataset.i;
-        $$('.pc__sw', card).forEach(function (b) { b.setAttribute('aria-checked', b === sw); });
-        $('.pc__quickspec', card).textContent = p.optName + ': ' + p.opts[selOpt[p.id]].label;
+        sel[+sw.dataset.g] = [+sw.dataset.i];
+        card.outerHTML = cardHTML(p);
+        return;
+      }
+      if (e.target.closest('[data-act="toggle"]')) {
+        openAdd[p.id] = !openAdd[p.id];
+        card.outerHTML = cardHTML(p);
         return;
       }
       if (e.target.closest('[data-act="add"]') || e.target.closest('.pc__quick')) {
-        addToCart(p.id, selOpt[p.id] || 0, 1);
+        addToCart(p.id, sel, 1);
       }
+    });
+
+    grid.addEventListener('change', function (e) {
+      var cb = e.target.closest('.pc__addopt input');
+      if (!cb) return;
+      var card = e.target.closest('.pc');
+      var p = byId[card.dataset.id];
+      var sel = selOf(p);
+      var gi = +cb.dataset.g, i = +cb.dataset.i;
+      var arr = sel[gi];
+      var at = arr.indexOf(i);
+      if (cb.checked && at < 0) arr.push(i);
+      if (!cb.checked && at > -1) arr.splice(at, 1);
+      arr.sort(function (a, b) { return a - b; });
+      card.outerHTML = cardHTML(p);
     });
 
     // tilt nas fotos
